@@ -1,0 +1,29 @@
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow: 0 0 4px #10b981, 0 0 8px #10b981, 0 0 12px #059669;
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+    opacity: 0.9;
+  }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #10b981; }
+}
+
+.glow-text {
+  animation: flicker 4s infinite alternate;
+  font-weight: 700;
+}
+
+.typing-terminal {
+  font-family: 'monospace';
+  display: inline-block;
+  border-right: 2px solid #10b981;
+  animation: blink-caret 1s step-end infinite;
+  white-space: nowrap;
+  overflow: hidden;
+}
